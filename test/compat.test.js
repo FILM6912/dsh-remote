@@ -104,6 +104,8 @@ test('default npm semver admits the verified alpha without promising later alpha
   if (!semver) return
   for (const [name, range] of dshPeers()) {
     assert.ok(semver.satisfies('0.2.3-alpha.4', range), `${name} blocks strict npm installation on alpha.4`)
+    assert.ok(semver.satisfies('0.3.0-rc.1', range), `${name} blocks rc.1`)
+    assert.equal(semver.satisfies('0.3.0-rc.2', range, { includePrerelease: true }), false)
     assert.equal(semver.satisfies('0.2.3-alpha.5', range), false, `${name} promises an unverified alpha to npm`)
     assert.equal(semver.satisfies('0.2.3-alpha.5', range, { includePrerelease: true }), false, `${name} promises an unverified alpha to the DSH loader`)
   }
@@ -128,10 +130,10 @@ test('lockfile root manifest has the same compatibility declarations', () => {
   assert.deepEqual(lock.packages?.['']?.engines, pkg.engines)
 })
 
-test('the real alpha.4 app-boot gate accepts this manifest', { skip: !process.env.IT_DSH_MODULES }, async () => {
+test('the real DSH app-boot gate accepts this manifest', { skip: !process.env.IT_DSH_MODULES }, async () => {
   const require = createRequire(path.join(path.resolve(process.env.IT_DSH_MODULES), '__compat__.cjs'))
   const boot = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-app-boot')).href)
-  assert.equal(boot.getDshRuntimeVersion(), '0.2.3-alpha.4')
+  assert.ok(['0.2.3-alpha.4', '0.3.0-rc.1'].includes(boot.getDshRuntimeVersion()))
   assert.equal(boot.evaluatePluginCompatibility(pkg), undefined)
   // engines.dsh is authoritative on alpha.4, even if a peer is deliberately
   // made incompatible for this focused probe of the real host implementation.

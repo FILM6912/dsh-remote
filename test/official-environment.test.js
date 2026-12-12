@@ -29,7 +29,7 @@ test('official mapping accepts only the same concrete alias and canonical worksp
   assert.equal(evaluateOfficialBinding({ binding, hosts, aliasMatched: false }).code, 'OFFICIAL_ALIAS_UNKNOWN')
 })
 
-async function setup(t, { alias = 'fixture-a', externalSelection } = {}) {
+async function setup(t, { alias = 'fixture-a', externalSelection, serviceKey = 'toolEnvironments' } = {}) {
   const saved = alias ? machine({ id: 'alias', host: alias, useSshConfig: true }) : machine({ id: 'literal', host: '127.0.0.1' })
   const selections = new Map()
   const calls = []
@@ -52,7 +52,7 @@ async function setup(t, { alias = 'fixture-a', externalSelection } = {}) {
   const host = await createHost({
     machines: [saved], currentId: saved.id,
     services: {
-      toolEnvironments: service,
+      [serviceKey]: service,
       sessions: { get: () => agent.session, list: () => [agent.session] },
       agents: { get: () => agent, list: () => [agent] },
     },
@@ -64,6 +64,15 @@ async function setup(t, { alias = 'fixture-a', externalSelection } = {}) {
   t.after(async () => { delete process.env.DSH_REMOTE_SSH_CONFIG; rmSync(config, { force: true }); await host.dispose() })
   return { host, agent, service, selections, calls, restrictions }
 }
+
+test('DSH rc.1 switches to the bound SSH host and back via toolExecHosts', async t => {
+  const h = await setup(t, { serviceKey: 'toolExecHosts' })
+  for (const action of ['official', 'plugin']) {
+    const result = await h.host.call('/dsh-remote/environment', { body: { sessionId: 'remote', action } })
+    assert.equal(result.json.mode, action, result.raw)
+  }
+  assert.deepEqual(h.calls.map(call => call.target), [{ host: 'ssh-fixture-a', cwd: '/var/work/project' }, undefined])
+})
 
 test('explicit switch validates and records official selection, hides legacy tools, then restores them', async (t) => {
   const h = await setup(t)

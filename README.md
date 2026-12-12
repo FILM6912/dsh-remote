@@ -1,4 +1,20 @@
-[English](https://github.com/flymysql/dsh-remote/blob/main/README.en.md) · **中文**
+## FILM6912 / dsh-remote — DSH 0.3.0-rc.1
+
+รุ่นนี้ปรับจาก [flymysql/dsh-remote](https://github.com/flymysql/dsh-remote) (MIT) สำหรับ DSH Desktop **0.3.0-rc.1** โดยใช้ `toolExecHosts` และยังรองรับ `toolEnvironments` ของรุ่นเดิม
+
+ติดตั้งจากซอร์สของ fork นี้ ไม่ใช่แพ็กเกจ npm ต้นฉบับ:
+
+```sh
+git clone https://github.com/FILM6912/dsh-remote.git
+cd dsh-remote
+npm ci --legacy-peer-deps --ignore-scripts
+```
+
+เลือกโฟลเดอร์นี้เป็น local bundle ใน DSH แทนตัวเดิม อย่าเปิดทั้งสองตัวพร้อมกัน หลังอัปเกรดให้เปิดเซสชันใหม่หรือเลือก SSH host อีกครั้ง ใช้ชื่อ Host ใน SSH config เดียวกันทั้งสองฝั่งเมื่อสลับไปใช้ระบบ SSH ของ DSH
+
+---
+
+เอกสารต้นฉบับ · [English](./README.en.md) · **中文**
 
 # dsh-remote
 
