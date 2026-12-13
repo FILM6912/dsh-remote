@@ -37,7 +37,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
-import { createWebAttachRoutes } from '../lib/routes-web-attach.js'
+import { createWebAttachRoutes } from '../lib/routes/web-attach.js'
 
 const localPort = () => 24000 + Math.floor(Math.random() * 20000)
 

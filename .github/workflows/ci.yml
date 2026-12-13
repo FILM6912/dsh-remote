@@ -22,7 +22,7 @@ jobs:
           # Check every lib/*.js. A hand-maintained list silently drifts: it had
           # already missed binding.js, registry.js, update.js and (with PR #31)
           # http-transport.js, so a syntax error in a new file could reach main.
-          for f in lib/*.js; do node --check "$f"; done
+          for f in lib/*.js lib/routes/*.js; do node --check "$f"; done
       - name: Reproduce licensed diff sources
         run: |
           node scripts/vendor-diff.mjs
@@ -73,7 +73,7 @@ jobs:
       - name: Syntax check
         shell: bash
         run: |
-          for f in lib/*.js; do node --check "$f"; done
+          for f in lib/*.js lib/routes/*.js; do node --check "$f"; done
       - name: Reproduce licensed diff sources
         run: |
           node scripts/vendor-diff.mjs
@@ -102,7 +102,7 @@ jobs:
       - run: npm ci --legacy-peer-deps --no-audit --no-fund
       - name: Syntax check
         run: |
-          for f in lib/*.js; do node --check "$f"; done
+          for f in lib/*.js lib/routes/*.js; do node --check "$f"; done
       - name: Reproduce licensed diff sources
         run: |
           node scripts/vendor-diff.mjs

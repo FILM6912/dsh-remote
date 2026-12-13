@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { Readable } from 'node:stream'
 import { connectionRoute } from '../lib/http-transport.js'
-import { createWorkspaceRoutes } from '../lib/routes-workspace.js'
+import { createWorkspaceRoutes } from '../lib/routes/workspace.js'
 import { createHost, machine } from './harness/plugin-host.js'
 import { startFakeSsh } from './harness/fake-ssh.js'
 

@@ -1,7 +1,7 @@
 // The editor HTTP surface must protect the original, not merely report success.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createFsRoutes } from '../lib/routes-fs.js'
+import { createFsRoutes } from '../lib/routes/fs.js'
 import { captureRemoteFile, atomicRemoteWrite, remoteRevision } from '../lib/remote-write.js'
 
 function fixture() {

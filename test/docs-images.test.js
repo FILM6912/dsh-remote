@@ -189,7 +189,7 @@ test('no screenshot has text cut off at its edges', async (t) => {
   // 像素检测需要 Python + Pillow。**没有它时必须 skip，不能 fail**：
   // 这是一个可选的外部依赖，而贡献者（PR #45 作者）在没装 PIL 的环境上跑
   // 全量测试时，这条会误报成"测试失败"，掩盖他真正需要关注的结论。
-  // 检测能力本身仍由 scripts/check-edge-clipping.py 提供，CI 上有 PIL 会实跑。
+  // 检测能力本身仍由 scripts/doc-images/check-edge-clipping.py 提供，CI 上有 PIL 会实跑。
   const probe = detectPillow()
   if (!probe.ok) {
     t.skip(`需要 Python + Pillow 才能做像素级检测（${probe.why}）`)
@@ -204,7 +204,7 @@ test('no screenshot has text cut off at its edges', async (t) => {
   //  · 一个 Python 进程扫全部图（原来是每图一个进程，spawn 开销 ×3 就是全部负载敏感性）；
   //  · 进程级失败重试一次 —— 图片是静态文件、像素分析是确定性的，进程死了只可能是环境瞬态；
   //  · 用探测到的那个解释器（原来探测认 python3、执行却写死 'python'，只有 python3 的机器必炸）。
-  const script = path.join(root, 'scripts/check-edge-clipping.py')
+  const script = path.join(root, 'scripts/doc-images/check-edge-clipping.py')
   const runOnce = () => execFileSync(probe.python, [script, ...files.map((f) => f.p)],
     { encoding: 'utf8', timeout: 60000, maxBuffer: 4 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
   let out
@@ -228,4 +228,3 @@ test('no screenshot has text cut off at its edges', async (t) => {
   assert.deepEqual(offenders, [],
     `screenshot text is clipped at the edge:\n  ${offenders.join('\n  ')}`)
 })
-

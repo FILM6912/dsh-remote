@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { requestSessionHint } from '../lib/binding.js'
-import { createFsRoutes, mirrorDownloadTarget } from '../lib/routes-fs.js'
+import { createFsRoutes, mirrorDownloadTarget } from '../lib/routes/fs.js'
 import { assertDownloadHasNoSymlinks } from '../lib/mirror-paths.js'
 import { createHost, machine } from './harness/plugin-host.js'
 import { startFakeSsh } from './harness/fake-ssh.js'

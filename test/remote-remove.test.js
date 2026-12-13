@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { removeRemoteTree } from '../lib/remote-fs.js'
-import { createFsRoutes } from '../lib/routes-fs.js'
+import { createFsRoutes } from '../lib/routes/fs.js'
 import { FakeFs, startFakeSsh } from './harness/fake-ssh.js'
 import { createHost } from './harness/plugin-host.js'
 import { mountClient } from './harness/render.js'

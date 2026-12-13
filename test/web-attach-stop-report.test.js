@@ -25,7 +25,7 @@ import {
   WebAttach, buildStopCommand, parseStopOutcome, stopRemoteReport,
   STOP_FAILED_MARKER, STOP_REFUSED_MARKER, STOP_UNVERIFIED_MARKER,
 } from '../lib/web-attach.js'
-import { createWebAttachRoutes } from '../lib/routes-web-attach.js'
+import { createWebAttachRoutes } from '../lib/routes/web-attach.js'
 import posixShell from '../lib/posix-shell.cjs'
 
 const { posixViaSh } = posixShell

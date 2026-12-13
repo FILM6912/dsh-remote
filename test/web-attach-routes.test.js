@@ -13,7 +13,7 @@
 // SSH — because skipping it would leave the set/audit/report tail uncovered.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createWebAttachRoutes } from '../lib/routes-web-attach.js'
+import { createWebAttachRoutes } from '../lib/routes/web-attach.js'
 
 /**
  * A full fake neighbourhood for the route factory. Records what the handler

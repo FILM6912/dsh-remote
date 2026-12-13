@@ -8,11 +8,11 @@ import { pathToFileURL } from 'node:url'
 test('mode route persists before notifying the live updater; status polling never queries npm', async (t) => {
   const root = mkdtempSync(path.join(os.tmpdir(), 'dsh-update-route-'))
   const dir = path.join(root, 'node_modules/dsh-remote')
-  mkdirSync(path.join(dir, 'lib'), { recursive: true })
+  mkdirSync(path.join(dir, 'lib', 'routes'), { recursive: true })
   writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ type: 'module', version: '1.0.1' }))
-  for (const name of ['update.js', 'routes-update.js']) copyFileSync(new URL('../lib/' + name, import.meta.url), path.join(dir, 'lib', name))
+  for (const name of ['update.js', 'routes/update.js']) copyFileSync(new URL('../lib/' + name, import.meta.url), path.join(dir, 'lib', name))
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  const { createUpdateRoutes } = await import(pathToFileURL(path.join(dir, 'lib/routes-update.js')))
+  const { createUpdateRoutes } = await import(pathToFileURL(path.join(dir, 'lib/routes/update.js')))
   let notified = [], answered = false
   const state = { phase: 'error', error: 'offline', nextCheckAt: 12345 }
   const routes = createUpdateRoutes({

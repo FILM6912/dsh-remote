@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Readable } from 'node:stream'
 import { readFileSync } from 'node:fs'
-import { createFsRoutes } from '../lib/routes-fs.js'
+import { createFsRoutes } from '../lib/routes/fs.js'
 import { MemFs, makeSftp, seed } from './helpers.js'
 
 const src = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')

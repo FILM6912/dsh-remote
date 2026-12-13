@@ -19,7 +19,7 @@ import { tmpdir } from 'node:os'
 import { createHost, machine } from './harness/plugin-host.js'
 import { startFakeSsh } from './harness/fake-ssh.js'
 import { connectionRoute } from '../lib/http-transport.js'
-import { createFsRoutes } from '../lib/routes-fs.js'
+import { createFsRoutes } from '../lib/routes/fs.js'
 
 const TREE = {
   '/home/user/README.md': '# hello\n',

@@ -88,7 +88,7 @@ const ROUTE_PREFIX = /^\/dsh-remote\//u
 const routeRe = /path:\s*'(\/[^']*)'/g
 let rTotal = 0
 for (const { file: rf, src: rs } of libSrc) {
-  if (!/index\.js$|routes-/.test(rf)) continue
+  if (!/index\.js$|(?:^|[\\/])routes[\\/]/.test(rf)) continue
   while ((m = routeRe.exec(rs))) {
     rTotal++
     if (!ROUTE_PREFIX.test(m[1])) {
@@ -96,6 +96,10 @@ for (const { file: rf, src: rs } of libSrc) {
       console.log(`  ✗ ${rf}:${lineOf(rs, m.index)}: route path '${m[1]}' must start with /dsh-remote/`)
     }
   }
+}
+if (!rTotal) {
+  fail++
+  console.log('  ✗ no HTTP routes found in lib/routes/')
 }
 console.log(`  route-prefix lint: ${rTotal} route(s) checked`)
 
