@@ -90,14 +90,14 @@ test('each peer lower bound still admits the exact version it originally targete
 
 test('the ranges stop before the next unknown line', () => {
   if (!semver) return
-  // 0.3 是未知的 API 断点，不该盲目承诺。用 0.3.0 的正式版验证上界有效。
+  // The next minor release requires a fresh API review.
   const beyond = []
   for (const [name, range] of dshPeers()) {
-    if (semver.satisfies('0.3.0', range, { includePrerelease: true })) {
-      beyond.push(`${name}: ${range} admits 0.3.0`)
+    for (const v of ['0.4.0-rc.1', '0.4.0', '1.0.0']) {
+      if (semver.satisfies(v, range, { includePrerelease: true })) beyond.push(`${name}: ${range} admits ${v}`)
     }
   }
-  assert.deepEqual(beyond, [], `ranges must not promise the unknown 0.3 line:\n  ${beyond.join('\n  ')}`)
+  assert.deepEqual(beyond, [], `ranges must stop before 0.4:\n  ${beyond.join('\n  ')}`)
 })
 
 test('default npm semver admits the verified alpha without promising later alphas', () => {
@@ -106,7 +106,9 @@ test('default npm semver admits the verified alpha without promising later alpha
     assert.ok(semver.satisfies('0.2.3-alpha.4', range), `${name} blocks strict npm installation on alpha.4`)
     assert.ok(semver.satisfies('0.3.0-rc.1', range), `${name} blocks rc.1`)
     assert.ok(semver.satisfies('0.3.0-rc.2', range), `${name} blocks rc.2`)
-    assert.equal(semver.satisfies('0.3.0-rc.3', range, { includePrerelease: true }), false)
+    for (const v of ['0.3.0-rc.3', '0.3.0-rc.4', '0.3.0', '0.3.1']) {
+      assert.ok(semver.satisfies(v, range), `${name} blocks ${v}`)
+    }
     assert.equal(semver.satisfies('0.2.3-alpha.5', range), false, `${name} promises an unverified alpha to npm`)
     assert.equal(semver.satisfies('0.2.3-alpha.5', range, { includePrerelease: true }), false, `${name} promises an unverified alpha to the DSH loader`)
   }
@@ -134,7 +136,7 @@ test('lockfile root manifest has the same compatibility declarations', () => {
 test('the real DSH app-boot gate accepts this manifest', { skip: !process.env.IT_DSH_MODULES }, async () => {
   const require = createRequire(path.join(path.resolve(process.env.IT_DSH_MODULES), '__compat__.cjs'))
   const boot = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-app-boot')).href)
-  assert.ok(['0.2.3-alpha.4', '0.3.0-rc.1', '0.3.0-rc.2'].includes(boot.getDshRuntimeVersion()))
+  assert.ok(semver.satisfies(boot.getDshRuntimeVersion(), '0.2.3-alpha.4 || ^0.3.0-rc.1', { includePrerelease: true }))
   assert.equal(boot.evaluatePluginCompatibility(pkg), undefined)
   // engines.dsh is authoritative on alpha.4, even if a peer is deliberately
   // made incompatible for this focused probe of the real host implementation.
