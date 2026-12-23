@@ -4,6 +4,8 @@ All notable changes to **dsh-remote**.
 
 ## 未发布
 
+- Windows 本地 PowerShell：新增自适应窗口大小的 Q200 Ultra 启动画面，显示两秒后恢复原编码并进入提示符。由 [@FILM6912](https://github.com/FILM6912) 在 [PR #1](https://github.com/FILM6912/dsh-remote/pull/1) 中实现。
+
 ### Git 差异视图（#501、#504、#505）
 
 - 后台轮询或窗口重新获得焦点时，Git 状态未变就保留当前差异和进行中的请求。更新同一文件的差异时保留滚动位置。手动刷新和失败重试仍会重新读取差异。

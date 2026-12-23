@@ -1,6 +1,6 @@
 # dsh-remote
 
-The English documentation is now the [repository README](https://github.com/flymysql/dsh-remote/blob/main/README.md). This file stays here for existing English links.
+See the [English README](./README.md) for this fork’s Windows terminal behavior and [custom edition maintainer](./README.md#custom-edition-maintainer).
 
 ## Install
 
