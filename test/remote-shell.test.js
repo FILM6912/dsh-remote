@@ -957,6 +957,7 @@ test('the native Windows OpenSSH wins over a PATH ssh from git-bash', () => {
 })
 
 test('the local fallback shell follows the platform', () => {
+  assert.equal(child.localShell('win32', { SystemRoot: 'C:\\Windows', ComSpec: 'C:\\Windows\\system32\\cmd.exe' }), 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe')
   assert.equal(child.localShell('win32', { ComSpec: 'C:\\Windows\\system32\\cmd.exe' }), 'C:\\Windows\\system32\\cmd.exe')
   assert.equal(child.localShell('win32', {}), 'cmd.exe')
   // macOS defaults to zsh but respects $SHELL, exactly like Linux.
@@ -1018,35 +1019,35 @@ test('--machines is parsed and unknown arguments are ignored', () => {
 })
 
 
-test('terminal welcome uses a compact pixel fish without duplicating remote identity', () => {
+test('terminal welcome uses a FILM6912 logo without duplicating remote identity', () => {
   const target = { host: 'dev', username: 'alice', port: 2222, remotePath: '/srv/project' }
   const plain = child.connectionBanner(target, { TERM: 'xterm', NO_COLOR: '1' })
   assert.match(plain, /[█▀▄]/)
-  assert.match(plain, /dsh/)
+  assert.match(plain, /FILM6912/)
   assert.doesNotMatch(plain, /SSH|alice|dev|2222|srv|project/)
   assert.equal(plain.includes('\x1b'), false)
   const lines = plain.trim().split('\r\n')
-  assert.equal(lines.length, 5, 'two pixel rows share one terminal row')
+  assert.equal(lines.length, 14, 'two pixel rows share one terminal row')
   assert.ok(lines.every(line => [...line].length <= 30), 'the mascot cannot consume a wide terminal row')
 })
 
 test('terminal welcome cannot replay host controls and resets colors before the shell prompt', () => {
   const poison = { host: 'dev\x1b]0;evil\x07', username: '\x1b[2J', remotePath: '/srv/line\nnext' }
   const rendered = child.connectionBanner(poison, { TERM: 'xterm-256color' })
-  assert.match(rendered, /\x1b\[36;/)
+  assert.match(rendered, /\x1b\[38;2;/)
   assert.doesNotMatch(rendered, /evil|\x07|\x1b\]|\x1b\[2J|srv|next/)
   assert.match(rendered, /\x1b\[0m[^\x1b]*\r\n\r\n$/)
   assert.equal(child.connectionBanner(poison, { TERM: 'xterm', NO_COLOR: '' }).includes('\x1b'), false, 'NO_COLOR also applies when its value is empty')
 })
 
-test('narrow and dumb terminals get a one-line ASCII fish that fits, or no decoration', () => {
+test('narrow and dumb terminals get a one-line ASCII label that fits, or no decoration', () => {
   for (const env of [{ TERM: 'dumb' }, { TERM: 'xterm', COLUMNS: '20' }, { COLUMNS: '12' }]) {
     const plain = child.connectionBanner({}, env).replace(/\x1b\[[0-9;]*m/g, '').trim()
-    assert.equal(plain, '><(((o>  dsh')
+    assert.equal(plain, 'FILM6912')
     assert.ok(plain.length <= 12)
   }
   assert.equal(child.connectionBanner({}, { COLUMNS: '8' }), '')
-  assert.equal(child.connectionBanner({}, { TERM: 'xterm', COLUMNS: '80' }, 20).replace(/\x1b\[[0-9;]*m/g, '').trim(), '><(((o>  dsh', 'the actual PTY width overrides an outdated environment value')
+  assert.equal(child.connectionBanner({}, { TERM: 'xterm', COLUMNS: '80' }, 20).replace(/\x1b\[[0-9;]*m/g, '').trim(), 'FILM6912', 'the actual PTY width overrides an outdated environment value')
 })
 
 test('a terminal started below a mirror root lands in the corresponding remote subdirectory', () => {
